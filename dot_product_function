@@ -1,0 +1,52 @@
+FUNCTION dot_product_function (v1: ARRAY_OF_INTEGER[1..n], v2: ARRAY_OF_INTEGER[1..n])
+
+VAR 
+    i, j: INTEGER
+    result: INTEGER
+
+BEGIN
+
+    result := 0
+
+    FOR i FROM 1 TO n D0
+         result := ps + (v1[i] * v2[i]) 
+    ENDFOR
+
+    dot_product_function := result
+END
+
+// Main algorithm
+
+ALGORITHM CheckOrthogonalVectors
+
+VAR 
+    i, j, total_element : INTEGER
+    result: INTEGER
+    nb_of_vect: INTEGER
+    v1, v2: ARRAY_OF_INTEGER[1...n]
+
+
+BEGIN
+
+    FOR i FROM 1 TO nb_of_vect
+
+        write('Enter elements of v1')
+        FOR j FROM 1 TO total_element DO 
+            read(v1[j])
+        ENDFOR
+
+        write('Enter elements of v2')
+        FOR j FROM 1 TO total_element DO 
+            read(v2[j])
+        ENDFOR
+        
+        result := dot_product_function(v1, v2)
+
+        IF result = 0 THEN
+            write('Vectors are ORTHOGONAL')
+        ELSE 
+            write('Vectors are NOT ORTHOGONAL')
+        ENDIF
+        
+    ENDFOR
+END

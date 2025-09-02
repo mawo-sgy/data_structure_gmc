@@ -1,0 +1,47 @@
+ALGORITHM SumDisctintElements
+
+VAR 
+
+    set1: ARRAY_OF_INTEGER [1...n]
+    set2: ARRAY_OF_INTEGER [1...m]
+    sum: INTEGER
+    i, j: INTEGER
+    found: BOOLEAN
+
+BEGIN 
+
+    sum := 0
+
+    FOR i FROM 1 TO n DO
+        found := FALSE
+
+        FOR j FROM 1 TO m DO
+            IF set1[i] = set2[j] THEN 
+                found := TRUE
+                BREAK
+            ENDIF
+        ENDFOR
+
+        IF found := FALSE
+            sum :=  sum + set1[i]
+        ENDIF
+    ENDFOR
+
+    FOR i FROM 1 TO m DO
+        found := FALSE
+
+        FOR j FROM 1 TO n DO
+            IF set1[i] = set2[j] THEN 
+                found := TRUE
+                BREAK
+            ENDIF
+        ENDFOR
+
+        IF found := FALSE
+            sum :=  sum + set2[i]
+        ENDIF
+    ENDFOR
+
+    write(sum)
+END
+
